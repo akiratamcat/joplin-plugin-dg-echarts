@@ -33,15 +33,15 @@ msgstr "无法复制：{error}"
 msgid "Copied the image (PNG)."
 msgstr "已复制图片（PNG）。"
 
-#: src/contentScript/input.ts:37
+#: src/contentScript/input.ts:48
 msgid "The chart is too large ({length} characters; the limit is {limit})."
 msgstr "图表过大（{length} 个字符；上限为 {limit}）。"
 
-#: src/contentScript/input.ts:39
+#: src/contentScript/input.ts:50
 msgid "The block is empty."
 msgstr "代码块为空。"
 
-#: src/contentScript/input.ts:62
+#: src/contentScript/input.ts:73
 msgid "The chart must be an object ({ ... }) with ECharts options."
 msgstr "图表必须是包含 ECharts 选项的对象（{ ... }）。"
 
@@ -144,112 +144,133 @@ msgstr "复制图表源代码"
 msgid "Choose a folder to save the chart in"
 msgstr "选择保存图表的文件夹"
 
-#: src/settings.ts:101
+#: src/settings.ts:103
+msgid "Chart width (px)"
+msgstr "图表宽度（px）"
+
+#: src/settings.ts:105
+#. Keep width= as it is.
+msgid "Charts are drawn at this width and shrink in a narrower pane; they are never stretched. A block can set its own width with width=."
+msgstr "图表按此宽度绘制，窗格较窄时会缩小显示，但不会被拉伸。每个代码块可以用 width= 设置自己的宽度。"
+
+#: src/settings.ts:112
+msgid "Match the font size of the note"
+msgstr "图表文字大小与笔记一致"
+
+#: src/settings.ts:113
+msgid "Chart texts use the font size of the note text (15px in the desktop app) instead of 12px. Titles and other texts keep their proportions."
+msgstr "图表文字使用笔记正文的字号（桌面版为 15px），而不是 12px。标题等文字保持比例。"
+
+#: src/settings.ts:122
+msgid "Smallest font size (px)"
+msgstr "最小字号（px）"
+
+#: src/settings.ts:123
+msgid "0 turns it off. Smaller texts, including sizes written in a chart, are enlarged before the chart is laid out. A chart that shrinks in a narrow pane shows smaller texts."
+msgstr "设为 0 表示关闭。更小的文字（包括图表中指定的字号）会在布局前放大。在窄窗格中缩小显示的图表，文字也会更小。"
+
+#: src/settings.ts:130
+msgid "Show the chart toolbar"
+msgstr "显示图表工具栏"
+
+#: src/settings.ts:131
+msgid "Buttons to copy and save the chart (SVG, PNG) and to copy its source, shown when the mouse is over a chart."
+msgstr "鼠标悬停在图表上时，显示复制和保存图表（SVG、PNG）以及复制源代码的按钮。"
+
+#: src/settings.ts:138
 msgid "Colour ECharts blocks in the Markdown editor"
 msgstr "在 Markdown 编辑器中为 ECharts 代码块着色"
 
-#: src/settings.ts:102
+#: src/settings.ts:139
 msgid "Keys, strings, numbers and comments of JSON and YAML get colours."
 msgstr "为 JSON 和 YAML 的键、字符串、数字和注释着色。"
 
-#: src/settings.ts:110
+#: src/settings.ts:147
 msgid "Extra language names"
 msgstr "额外的语言名称"
 
-#: src/settings.ts:112
+#: src/settings.ts:149
 #. "chart, json" and "echarts" are language names of code blocks. Keep them as they are.
 msgid "Comma-separated, for example \"chart, json\". \"echarts\" always works."
 msgstr "以逗号分隔，例如 \"chart, json\"。\"echarts\" 始终可用。"
 
-#: src/settings.ts:122
+#: src/settings.ts:159
 msgid "Largest chart (characters)"
 msgstr "图表的最大长度（字符数）"
 
-#: src/settings.ts:123
+#: src/settings.ts:160
 msgid "Larger blocks are not drawn. While a chart is drawn, the note waits."
 msgstr "不绘制超过此大小的代码块。绘制图表期间，笔记会等待。"
-
-#: src/settings.ts:133
-msgid "Number of charts kept in the cache"
-msgstr "缓存中保留的图表数量"
-
-#: src/settings.ts:146
-msgid "Bundled third-party software"
-msgstr "内置的第三方软件"
-
-#: src/settings.ts:147
-msgid "Open the list to see the name, version, license and website of each component. Choosing an item changes nothing. The full license texts are in THIRD_PARTY_NOTICES.md in the plugin package."
-msgstr "打开列表可查看每个组件的名称、版本、许可证和网站。选择某一项不会改变任何内容。完整的许可证文本位于插件包中的 THIRD_PARTY_NOTICES.md。"
 
 #: src/settings.ts:17
 #. Description at the top of the settings section. Keep ```echarts as it is.
 msgid "A plugin that renders Apache ECharts charts. The Apache ECharts rendering engine is built in, and the plugin makes no network connections to the outside. Write the data in ```echarts code blocks."
 msgstr "用于绘制 Apache ECharts 图表的插件。内置 Apache ECharts 绘图引擎，不与外部进行任何网络通信。数据写在 ```echarts 代码块中。"
 
-#: src/settings.ts:30
+#: src/settings.ts:170
+msgid "Number of charts kept in the cache"
+msgstr "缓存中保留的图表数量"
+
+#: src/settings.ts:183
+msgid "Bundled third-party software"
+msgstr "内置的第三方软件"
+
+#: src/settings.ts:184
+msgid "Open the list to see the name, version, license and website of each component. Choosing an item changes nothing. The full license texts are in THIRD_PARTY_NOTICES.md in the plugin package."
+msgstr "打开列表可查看每个组件的名称、版本、许可证和网站。选择某一项不会改变任何内容。完整的许可证文本位于插件包中的 THIRD_PARTY_NOTICES.md。"
+
+#: src/settings.ts:29
+#: src/settings.ts:37
+#. Added to the description of a setting; {value} is the default value or option.
+msgid "Default: {value}"
+msgstr "默认值：{value}"
+
+#: src/settings.ts:33
+#. Added to the description of a setting with a check box; "on" = ticked, "off" = not ticked.
+msgid "Default: on"
+msgstr "默认值：开"
+
+#: src/settings.ts:33
+#. Added to the description of a setting with a check box; "on" = ticked, "off" = not ticked.
+msgid "Default: off"
+msgstr "默认值：关"
+
+#: src/settings.ts:36
+#. Added to the description of a text setting that is empty by default.
+msgid "Default: empty"
+msgstr "默认值：空"
+
+#: src/settings.ts:67
 msgid "Auto (follow Joplin)"
 msgstr "自动（跟随 Joplin）"
 
-#: src/settings.ts:32
+#: src/settings.ts:69
 #. A chart theme with light colours.
 msgid "Light"
 msgstr "浅色"
 
-#: src/settings.ts:34
+#: src/settings.ts:71
 #. A chart theme with dark colours.
 msgid "Dark"
 msgstr "深色"
 
-#: src/settings.ts:36
+#: src/settings.ts:73
 msgid "Chart theme"
 msgstr "图表主题"
 
-#: src/settings.ts:43
+#: src/settings.ts:80
 msgid "Transparent chart background"
 msgstr "图表背景透明"
 
-#: src/settings.ts:44
+#: src/settings.ts:81
 msgid "When a chart uses another theme than the page (for example theme=dark on a light page), its background is always painted."
 msgstr "当图表使用与页面不同的主题时（例如在浅色页面上使用 theme=dark），始终绘制其背景。"
 
-#: src/settings.ts:54
+#: src/settings.ts:91
 msgid "Chart height (px)"
 msgstr "图表高度（px）"
 
-#: src/settings.ts:56
+#: src/settings.ts:93
 #. Keep height= and ```echarts height=300 as they are.
 msgid "A block can set its own height with height=, for example ```echarts height=300."
 msgstr "每个代码块可以用 height= 设置自己的高度，例如 ```echarts height=300。"
-
-#: src/settings.ts:66
-msgid "Chart width (px)"
-msgstr "图表宽度（px）"
-
-#: src/settings.ts:68
-#. Keep width= as it is.
-msgid "Charts are drawn at this width and shrink in a narrower pane; they are never stretched. A block can set its own width with width=."
-msgstr "图表按此宽度绘制，窗格较窄时会缩小显示，但不会被拉伸。每个代码块可以用 width= 设置自己的宽度。"
-
-#: src/settings.ts:75
-msgid "Match the font size of the note"
-msgstr "图表文字大小与笔记一致"
-
-#: src/settings.ts:76
-msgid "Chart texts use the font size of the note text (15px in the desktop app) instead of 12px. Titles and other texts keep their proportions."
-msgstr "图表文字使用笔记正文的字号（桌面版为 15px），而不是 12px。标题等文字保持比例。"
-
-#: src/settings.ts:85
-msgid "Smallest font size (px)"
-msgstr "最小字号（px）"
-
-#: src/settings.ts:86
-msgid "0 turns it off. Smaller texts, including sizes written in a chart, are enlarged before the chart is laid out. A chart that shrinks in a narrow pane shows smaller texts."
-msgstr "设为 0 表示关闭。更小的文字（包括图表中指定的字号）会在布局前放大。在窄窗格中缩小显示的图表，文字也会更小。"
-
-#: src/settings.ts:93
-msgid "Show the chart toolbar"
-msgstr "显示图表工具栏"
-
-#: src/settings.ts:94
-msgid "Buttons to copy and save the chart (SVG, PNG) and to copy its source, shown when the mouse is over a chart."
-msgstr "鼠标悬停在图表上时，显示复制和保存图表（SVG、PNG）以及复制源代码的按钮。"

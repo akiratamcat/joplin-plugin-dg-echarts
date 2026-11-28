@@ -11,6 +11,12 @@ are always listed. The Japanese version (`CHANGELOG.ja.md`) has the same content
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
+### Added
+
+- The description of each setting on the settings screen now ends with its default value (for example "Default: 400", "Default: Auto (follow Joplin)" or "Default: on"), so that a value changed by mistake can be restored from the screen. Advanced settings too. The list of bundled software has none, because its value is not used ([#9](https://github.com/akiratamcat/joplin-plugin-dg-echarts/issues/9)).
+
 ## [1.0.2] - 2026-11-25
 
 ### Security
@@ -64,6 +70,12 @@ First public release.
 利用者が気づく変更（設定、グラフの見た目、対応するグラフ）は必ず書きます。英語版（`CHANGELOG.md`）と同じ内容です。
 
 ### [Unreleased]
+
+### [1.1.0] - 2026-11-29
+
+#### Added
+
+- 設定画面の各項目の説明の末尾に、初期値を表示します（例：「初期値: 400」「初期値: 自動（Joplin に合わせる）」「初期値: オン」）。値を誤って変えたときに、元の値が画面で分かります。詳細設定の項目も同じです。同梱ソフトウェアの一覧は、値を使わないので表示しません（[#9](https://github.com/akiratamcat/joplin-plugin-dg-echarts/issues/9)）。
 
 ### [1.0.2] - 2026-11-25
 
