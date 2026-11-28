@@ -42,6 +42,10 @@ describe('settings in Japanese', () => {
 		expect(items[KEYS.themeMode].label).toBe('グラフのテーマ');
 		expect(items[KEYS.themeMode].options).toEqual({ auto: '自動（Joplin に合わせる）', light: '明るい配色', dark: '暗い配色' });
 		expect(items[KEYS.chartWidth].description).toContain('width=');
+		expect(items[KEYS.chartWidth].description).toMatch(/ 初期値: 800$/);
+		expect(items[KEYS.themeMode].description).toBe('初期値: 自動（Joplin に合わせる）');
+		expect(items[KEYS.showToolbar].description).toMatch(/ 初期値: オン$/);
+		expect(items[KEYS.fenceAliases].description).toMatch(/ 初期値: 空$/);
 		expect(settingsSection(t).label).toBe('dg-echarts');
 		expect(settingsSection(t).description).toContain('```echarts');
 	});

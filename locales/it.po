@@ -33,15 +33,15 @@ msgstr "Impossibile copiare: {error}"
 msgid "Copied the image (PNG)."
 msgstr "Immagine (PNG) copiata."
 
-#: src/contentScript/input.ts:37
+#: src/contentScript/input.ts:48
 msgid "The chart is too large ({length} characters; the limit is {limit})."
 msgstr "Il grafico è troppo grande ({length} caratteri; il limite è {limit})."
 
-#: src/contentScript/input.ts:39
+#: src/contentScript/input.ts:50
 msgid "The block is empty."
 msgstr "Il blocco è vuoto."
 
-#: src/contentScript/input.ts:62
+#: src/contentScript/input.ts:73
 msgid "The chart must be an object ({ ... }) with ECharts options."
 msgstr "Il grafico deve essere un oggetto ({ ... }) con opzioni di ECharts."
 
@@ -144,112 +144,133 @@ msgstr "Copia il sorgente del grafico"
 msgid "Choose a folder to save the chart in"
 msgstr "Scegli una cartella in cui salvare il grafico"
 
-#: src/settings.ts:101
+#: src/settings.ts:103
+msgid "Chart width (px)"
+msgstr "Larghezza dei grafici (px)"
+
+#: src/settings.ts:105
+#. Keep width= as it is.
+msgid "Charts are drawn at this width and shrink in a narrower pane; they are never stretched. A block can set its own width with width=."
+msgstr "I grafici vengono disegnati a questa larghezza e rimpiccioliti in un riquadro più stretto; non vengono mai allungati. Un blocco può impostare la propria larghezza con width=."
+
+#: src/settings.ts:112
+msgid "Match the font size of the note"
+msgstr "Usare la dimensione del carattere della nota"
+
+#: src/settings.ts:113
+msgid "Chart texts use the font size of the note text (15px in the desktop app) instead of 12px. Titles and other texts keep their proportions."
+msgstr "I testi dei grafici usano la dimensione del carattere del testo della nota (15px nell'app desktop) invece di 12px. Titoli e altri testi mantengono le proporzioni."
+
+#: src/settings.ts:122
+msgid "Smallest font size (px)"
+msgstr "Dimensione minima del carattere (px)"
+
+#: src/settings.ts:123
+msgid "0 turns it off. Smaller texts, including sizes written in a chart, are enlarged before the chart is laid out. A chart that shrinks in a narrow pane shows smaller texts."
+msgstr "0 lo disattiva. I testi più piccoli, comprese le dimensioni scritte in un grafico, vengono ingranditi prima dell'impaginazione. Un grafico rimpicciolito in un riquadro stretto mostra testi più piccoli."
+
+#: src/settings.ts:130
+msgid "Show the chart toolbar"
+msgstr "Mostra la barra degli strumenti del grafico"
+
+#: src/settings.ts:131
+msgid "Buttons to copy and save the chart (SVG, PNG) and to copy its source, shown when the mouse is over a chart."
+msgstr "Pulsanti per copiare e salvare il grafico (SVG, PNG) e copiarne il sorgente, mostrati quando il mouse è sopra un grafico."
+
+#: src/settings.ts:138
 msgid "Colour ECharts blocks in the Markdown editor"
 msgstr "Colorare i blocchi ECharts nell'editor Markdown"
 
-#: src/settings.ts:102
+#: src/settings.ts:139
 msgid "Keys, strings, numbers and comments of JSON and YAML get colours."
 msgstr "Chiavi, stringhe, numeri e commenti di JSON e YAML vengono colorati."
 
-#: src/settings.ts:110
+#: src/settings.ts:147
 msgid "Extra language names"
 msgstr "Nomi di linguaggio aggiuntivi"
 
-#: src/settings.ts:112
+#: src/settings.ts:149
 #. "chart, json" and "echarts" are language names of code blocks. Keep them as they are.
 msgid "Comma-separated, for example \"chart, json\". \"echarts\" always works."
 msgstr "Separati da virgole, per esempio \"chart, json\". \"echarts\" funziona sempre."
 
-#: src/settings.ts:122
+#: src/settings.ts:159
 msgid "Largest chart (characters)"
 msgstr "Grafico più grande (caratteri)"
 
-#: src/settings.ts:123
+#: src/settings.ts:160
 msgid "Larger blocks are not drawn. While a chart is drawn, the note waits."
 msgstr "I blocchi più grandi non vengono disegnati. Mentre un grafico viene disegnato, la nota attende."
-
-#: src/settings.ts:133
-msgid "Number of charts kept in the cache"
-msgstr "Numero di grafici conservati nella cache"
-
-#: src/settings.ts:146
-msgid "Bundled third-party software"
-msgstr "Software di terze parti incluso"
-
-#: src/settings.ts:147
-msgid "Open the list to see the name, version, license and website of each component. Choosing an item changes nothing. The full license texts are in THIRD_PARTY_NOTICES.md in the plugin package."
-msgstr "Apri l'elenco per vedere nome, versione, licenza e sito web di ogni componente. Scegliere una voce non cambia nulla. I testi completi delle licenze sono in THIRD_PARTY_NOTICES.md nel pacchetto del plugin."
 
 #: src/settings.ts:17
 #. Description at the top of the settings section. Keep ```echarts as it is.
 msgid "A plugin that renders Apache ECharts charts. The Apache ECharts rendering engine is built in, and the plugin makes no network connections to the outside. Write the data in ```echarts code blocks."
 msgstr "Un plugin che disegna grafici Apache ECharts. Il motore di rendering Apache ECharts è integrato e il plugin non effettua alcuna connessione di rete verso l'esterno. I dati si scrivono nei blocchi di codice ```echarts."
 
-#: src/settings.ts:30
+#: src/settings.ts:170
+msgid "Number of charts kept in the cache"
+msgstr "Numero di grafici conservati nella cache"
+
+#: src/settings.ts:183
+msgid "Bundled third-party software"
+msgstr "Software di terze parti incluso"
+
+#: src/settings.ts:184
+msgid "Open the list to see the name, version, license and website of each component. Choosing an item changes nothing. The full license texts are in THIRD_PARTY_NOTICES.md in the plugin package."
+msgstr "Apri l'elenco per vedere nome, versione, licenza e sito web di ogni componente. Scegliere una voce non cambia nulla. I testi completi delle licenze sono in THIRD_PARTY_NOTICES.md nel pacchetto del plugin."
+
+#: src/settings.ts:29
+#: src/settings.ts:37
+#. Added to the description of a setting; {value} is the default value or option.
+msgid "Default: {value}"
+msgstr "Predefinito: {value}"
+
+#: src/settings.ts:33
+#. Added to the description of a setting with a check box; "on" = ticked, "off" = not ticked.
+msgid "Default: on"
+msgstr "Predefinito: attivo"
+
+#: src/settings.ts:33
+#. Added to the description of a setting with a check box; "on" = ticked, "off" = not ticked.
+msgid "Default: off"
+msgstr "Predefinito: disattivo"
+
+#: src/settings.ts:36
+#. Added to the description of a text setting that is empty by default.
+msgid "Default: empty"
+msgstr "Predefinito: vuoto"
+
+#: src/settings.ts:67
 msgid "Auto (follow Joplin)"
 msgstr "Automatico (come Joplin)"
 
-#: src/settings.ts:32
+#: src/settings.ts:69
 #. A chart theme with light colours.
 msgid "Light"
 msgstr "Chiaro"
 
-#: src/settings.ts:34
+#: src/settings.ts:71
 #. A chart theme with dark colours.
 msgid "Dark"
 msgstr "Scuro"
 
-#: src/settings.ts:36
+#: src/settings.ts:73
 msgid "Chart theme"
 msgstr "Tema dei grafici"
 
-#: src/settings.ts:43
+#: src/settings.ts:80
 msgid "Transparent chart background"
 msgstr "Sfondo del grafico trasparente"
 
-#: src/settings.ts:44
+#: src/settings.ts:81
 msgid "When a chart uses another theme than the page (for example theme=dark on a light page), its background is always painted."
 msgstr "Quando un grafico usa un tema diverso da quello della pagina (per esempio theme=dark su una pagina chiara), il suo sfondo viene sempre dipinto."
 
-#: src/settings.ts:54
+#: src/settings.ts:91
 msgid "Chart height (px)"
 msgstr "Altezza dei grafici (px)"
 
-#: src/settings.ts:56
+#: src/settings.ts:93
 #. Keep height= and ```echarts height=300 as they are.
 msgid "A block can set its own height with height=, for example ```echarts height=300."
 msgstr "Un blocco può impostare la propria altezza con height=, per esempio ```echarts height=300."
-
-#: src/settings.ts:66
-msgid "Chart width (px)"
-msgstr "Larghezza dei grafici (px)"
-
-#: src/settings.ts:68
-#. Keep width= as it is.
-msgid "Charts are drawn at this width and shrink in a narrower pane; they are never stretched. A block can set its own width with width=."
-msgstr "I grafici vengono disegnati a questa larghezza e rimpiccioliti in un riquadro più stretto; non vengono mai allungati. Un blocco può impostare la propria larghezza con width=."
-
-#: src/settings.ts:75
-msgid "Match the font size of the note"
-msgstr "Usare la dimensione del carattere della nota"
-
-#: src/settings.ts:76
-msgid "Chart texts use the font size of the note text (15px in the desktop app) instead of 12px. Titles and other texts keep their proportions."
-msgstr "I testi dei grafici usano la dimensione del carattere del testo della nota (15px nell'app desktop) invece di 12px. Titoli e altri testi mantengono le proporzioni."
-
-#: src/settings.ts:85
-msgid "Smallest font size (px)"
-msgstr "Dimensione minima del carattere (px)"
-
-#: src/settings.ts:86
-msgid "0 turns it off. Smaller texts, including sizes written in a chart, are enlarged before the chart is laid out. A chart that shrinks in a narrow pane shows smaller texts."
-msgstr "0 lo disattiva. I testi più piccoli, comprese le dimensioni scritte in un grafico, vengono ingranditi prima dell'impaginazione. Un grafico rimpicciolito in un riquadro stretto mostra testi più piccoli."
-
-#: src/settings.ts:93
-msgid "Show the chart toolbar"
-msgstr "Mostra la barra degli strumenti del grafico"
-
-#: src/settings.ts:94
-msgid "Buttons to copy and save the chart (SVG, PNG) and to copy its source, shown when the mouse is over a chart."
-msgstr "Pulsanti per copiare e salvare il grafico (SVG, PNG) e copiarne il sorgente, mostrati quando il mouse è sopra un grafico."

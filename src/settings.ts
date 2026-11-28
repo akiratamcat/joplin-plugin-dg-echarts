@@ -18,7 +18,44 @@ export function settingsSection(t: Translator = ENGLISH) {
 	};
 }
 
+/**
+ * "Default: …" text for a setting (design 9), made from the setting's own
+ * value so that the text cannot drift from it (same as dg-vega-lite).
+ */
+export function defaultText(item: SettingItem, t: Translator = ENGLISH): string {
+	const value = item.value as unknown;
+	if (item.isEnum && item.options) {
+		// TRANSLATORS: Added to the description of a setting; {value} is the default value or option.
+		return t._('Default: {value}', { value: String(item.options[String(value)] ?? value) });
+	}
+	if (item.type === SettingItemType.Bool) {
+		// TRANSLATORS: Added to the description of a setting with a check box; "on" = ticked, "off" = not ticked.
+		return value ? t._('Default: on') : t._('Default: off');
+	}
+	// TRANSLATORS: Added to the description of a text setting that is empty by default.
+	if (value === '' || value === null || value === undefined) return t._('Default: empty');
+	return t._('Default: {value}', { value: String(value) });
+}
+
+/**
+ * Adds the default value at the end of the description of every shown
+ * setting. Hidden settings are left alone, and so is the list of bundled
+ * software: its value is not used, so it has no default to tell.
+ */
+function withDefaults(items: Record<string, SettingItem>, t: Translator): Record<string, SettingItem> {
+	for (const [key, item] of Object.entries(items)) {
+		if (!item.public || key === KEYS.thirdParty) continue;
+		const text = defaultText(item, t);
+		item.description = item.description ? `${item.description} ${text}` : text;
+	}
+	return items;
+}
+
 export function settingItems(t: Translator = ENGLISH): Record<string, SettingItem> {
+	return withDefaults(allSettingItems(t), t);
+}
+
+function allSettingItems(t: Translator): Record<string, SettingItem> {
 	return {
 		[KEYS.themeMode]: {
 			section: SECTION,
